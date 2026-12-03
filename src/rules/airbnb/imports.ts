@@ -8,7 +8,8 @@ export default {
         // ensure imports point to files/modules that can be resolved
         // https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-unresolved.md
         'import-x/no-unresolved': [
-            'error', { commonjs: true, caseSensitive: true },
+            'error',
+            { commonjs: true, caseSensitive: true },
         ],
 
         // ensure named imports coupled with named exports

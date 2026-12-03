@@ -52,7 +52,8 @@ export default {
         ],
         'import-x/core-modules': [],
         'import-x/ignore': [
-            'node_modules', '\\.(coffee|scss|css|less|hbs|svg|json)$',
+            'node_modules',
+            '\\.(coffee|scss|css|less|hbs|svg|json)$',
         ],
         'import-x/external-module-folders': [
             'node_modules',

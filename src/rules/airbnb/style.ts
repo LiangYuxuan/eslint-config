@@ -3,19 +3,6 @@ import type { Linter } from 'eslint';
 export default {
     name: '@rhyster/eslint-config/airbnb/style',
     rules: {
-        // enforce line breaks after opening and before closing array brackets
-        // https://eslint.style/rules/default/array-bracket-newline
-        '@stylistic/array-bracket-newline': ['error', 'consistent'],
-        // object option alternative: { multiline: true, minItems: 3 }
-
-        // enforce line breaks between array elements
-        // https://eslint.style/rules/default/array-element-newline
-        '@stylistic/array-element-newline': ['error', { consistent: true, multiline: true, minItems: 3 }],
-
-        // enforce spacing inside array brackets
-        // https://eslint.style/rules/default/array-bracket-spacing
-        '@stylistic/array-bracket-spacing': ['error', 'never'],
-
         // enforce spacing inside single-line blocks
         // https://eslint.style/rules/default/block-spacing
         '@stylistic/block-spacing': ['error', 'always'],
@@ -126,9 +113,6 @@ export default {
         // https://eslint.style/rules/default/eol-last
         '@stylistic/eol-last': ['error', 'always'],
 
-        // https://eslint.style/rules/default/function-call-argument-newline
-        '@stylistic/function-call-argument-newline': ['error', 'consistent'],
-
         // enforce spacing between functions and their invocations
         // https://eslint.style/rules/default/function-call-spacing
         '@stylistic/function-call-spacing': ['error', 'never'],
@@ -152,11 +136,6 @@ export default {
         // enforces use of function declarations or expressions
         // https://eslint.org/docs/rules/func-style
         'func-style': ['error', 'expression'],
-
-        // require line breaks inside function parentheses
-        // if there are line breaks between parameters
-        // https://eslint.style/rules/default/function-paren-newline
-        '@stylistic/function-paren-newline': ['error', 'multiline-arguments'],
 
         // disallow specified identifiers
         // https://eslint.org/docs/rules/id-denylist
@@ -254,6 +233,34 @@ export default {
         // enforces empty lines around comments
         // https://eslint.style/rules/default/lines-around-comment
         '@stylistic/lines-around-comment': 'off',
+
+        // Enforce consistent spacing and line break styles inside brackets.
+        // https://eslint.style/rules/default/list-style
+        '@stylistic/list-style': [
+            'error',
+            {
+                singleLine: {
+                    spacing: 'never',
+                    maxItems: 3,
+                },
+                multiLine: {
+                    minItems: 0,
+                },
+                empty: 'never',
+                overrides: {
+                    '{}': {
+                        singleLine: {
+                            spacing: 'always',
+                        },
+                    },
+                    '()': {
+                        singleLine: {
+                            maxItems: Number.POSITIVE_INFINITY,
+                        },
+                    },
+                },
+            },
+        ],
 
         // Require or disallow logical assignment logical operator shorthand
         // https://eslint.org/docs/rules/logical-assignment-operators
@@ -512,47 +519,6 @@ export default {
             'error',
             'beside',
             { overrides: {} },
-        ],
-
-        // require padding inside curly braces
-        // https://eslint.style/rules/default/object-curly-spacing
-        '@stylistic/object-curly-spacing': ['error', 'always'],
-
-        // enforce line breaks between braces
-        // https://eslint.style/rules/default/object-curly-newline
-        '@stylistic/object-curly-newline': [
-            'error',
-            {
-                ObjectExpression: {
-                    minProperties: 4,
-                    multiline: true,
-                    consistent: true,
-                },
-                ObjectPattern: {
-                    minProperties: 4,
-                    multiline: true,
-                    consistent: true,
-                },
-                ImportDeclaration: {
-                    minProperties: 4,
-                    multiline: true,
-                    consistent: true,
-                },
-                ExportDeclaration: {
-                    minProperties: 4,
-                    multiline: true,
-                    consistent: true,
-                },
-            },
-        ],
-
-        // enforce "same line" or "multiple line" on object properties.
-        // https://eslint.style/rules/default/object-property-newline
-        '@stylistic/object-property-newline': [
-            'error',
-            {
-                allowAllPropertiesOnSameLine: true,
-            },
         ],
 
         // allow just one var statement per function
